@@ -38,6 +38,13 @@ _IMPERATIVE_STARTERS = frozenset({
     'bump', 'migrate', 'drop', 'revert', 'enable', 'disable', 'replace',
     'optimize', 'simplify', 'clean', 'use', 'make', 'set', 'change',
     'support', 'handle', 'allow', 'prevent', 'ensure', 'apply',
+    'resolve', 'expose', 'wrap', 'split', 'consolidate', 'decouple',
+    'wire', 'patch', 'port', 'integrate', 'upgrade', 'downgrade',
+    'switch', 'convert', 'restore', 'deprecate', 'document', 'test',
+    'enforce', 'validate', 'initialize', 'register', 'unregister',
+    'configure', 'load', 'unload', 'parse', 'format', 'serialize',
+    'deserialize', 'inject', 'mock', 'stub', 'extend', 'override',
+    'reduce', 'increase', 'propagate', 'complete', 'skip', 'retry',
 })
 
 _PAST_TENSE_RE = re.compile(
@@ -161,13 +168,19 @@ def score_commit(commit: Commit) -> dict:
         scores['conventional'] = 0
         issues.append('No Conventional Commit prefix (e.g. "feat:", "fix:")')
 
-    # 3. Imperative mood
-    first_word = subject.split()[0].rstrip(':') if subject else ''
-    if first_word.lower() in _IMPERATIVE_STARTERS:
+    # 3. Imperative mood — check the description word, skipping Conventional prefix
+    conv_m = _CONVENTIONAL_RE.match(subject)
+    if conv_m:
+        desc_words = conv_m.group('desc').split()
+        first_desc_word = desc_words[0] if desc_words else ''
+    else:
+        first_desc_word = subject.split()[0].rstrip(':') if subject else ''
+
+    if first_desc_word.lower() in _IMPERATIVE_STARTERS:
         scores['imperative'] = 10
-    elif _PAST_TENSE_RE.match(subject):
+    elif _PAST_TENSE_RE.match(first_desc_word):
         scores['imperative'] = 2
-        issues.append(f'Use imperative mood: "{first_word}" → e.g. "{first_word.rstrip("ed").rstrip("d")}"')
+        issues.append(f'Use imperative mood in description: "{first_desc_word}" → e.g. "{first_desc_word.rstrip("d")}"')
     else:
         scores['imperative'] = 5
 
