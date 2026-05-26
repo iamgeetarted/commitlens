@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commitlens"
+version = "1.0.0"
+description = "Async git commit message quality analyser with AI-powered scoring and streaming rewrite suggestions"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "iamgeetarted", email = "marktimothydorsey@gmail.com"}]
+keywords = ["git", "commits", "conventional-commits", "code-review", "ai", "cli", "rich"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Environment :: Console",
+]
+dependencies = [
+    "rich>=12.0",
+    "anthropic>=0.20.0",
+]
+
+[project.scripts]
+commitlens = "commitlens.cli:entry_point"
+
+[project.urls]
+Homepage = "https://github.com/iamgeetarted/commitlens"
