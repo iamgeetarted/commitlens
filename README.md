@@ -2,6 +2,32 @@
 
 **Async git commit message quality analyser with AI-powered scoring and streaming rewrite suggestions.**
 
+## What's New in v1.1.0
+
+### Config file support (`~/.commitlens.toml`)
+Persist your preferred defaults so you never repeat flags:
+```toml
+limit     = 50
+format    = "table"
+no_ai     = false
+min_score = 0
+model     = "claude-haiku-4-5-20251001"
+```
+
+### Author leaderboard (`--authors`)
+Rank every contributor by commit message quality:
+```bash
+commitlens . --authors            # Rich leaderboard table
+commitlens . --authors --format json  # machine-readable stats
+```
+
+### CSV output format (`--format csv`)
+Export scoring results for spreadsheets, CI pipelines, or further analysis:
+```bash
+commitlens . --format csv > commits.csv
+commitlens . --format csv -n 100 | csvstat
+```
+
 commitlens scores every commit in your repo on 7 quality dimensions, renders a live Rich dashboard, and uses Claude to stream concrete rewrite suggestions for low-quality messages — all in a fully async architecture using `asyncio.TaskGroup` for concurrent diff-stat enrichment.
 
 ---
